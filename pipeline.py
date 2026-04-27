@@ -175,11 +175,11 @@ ENCODE_KWARGS = {"normalize_embeddings": True}
 
 if db_exists:
     print("\n" + "=" * 60)
-    print("✓ Vector DB found — skipping STEPS 2, 3, 4")
+    print("[OK] Vector DB found -- skipping STEPS 2, 3, 4")
     print("=" * 60)
     print(f"  Loading from: {CHROMA_DIR}")
 else:
-    print("\n✗ Vector DB not found — will create it (STEPS 2-4)")
+    print("\n[INFO] Vector DB not found -- will create it (STEPS 2-4)")
 
 
 # =================================================================
@@ -569,9 +569,9 @@ def print_phase_wise(results: dict, top_n: int = 5) -> None:
 
     for phase in ALL_PHASES:
         rows = results.get(phase, [])
-        phase_label = {"Powerplay": "⚡ Powerplay (Ov 1–6)",
-                       "Middle"   : "🎯 Middle   (Ov 7–15)",
-                       "Death"    : "🔥 Death    (Ov 16–20)"}[phase]
+        phase_label = {"Powerplay": "[PP] Powerplay (Ov 1-6)",
+                       "Middle"   : "[M]  Middle   (Ov 7-15)",
+                       "Death"    : "[D]  Death    (Ov 16-20)"}[phase]
         print(f"\n  {phase_label}")
         print(f"  {'Rank':<5} {'Player':<22}", end="")
 

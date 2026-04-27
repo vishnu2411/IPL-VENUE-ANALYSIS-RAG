@@ -36,7 +36,7 @@ try:
         df,
         ALL_PHASES,
     )
-    logger.info("✓ Pipeline modules imported successfully")
+    logger.info("[OK] Pipeline modules imported successfully")
 except Exception as e:
     logger.error(f"Failed to import pipeline: {e}")
     sys.exit(1)
@@ -402,6 +402,117 @@ async def health():
         },
         "version"   : "1.0.0",
     }
+
+
+# =================================================================
+# RESPONSE MODELS FOR PHASE-WISE STATS
+# =================================================================
+
+class BatterStats(BaseModel):
+    """Individual batter statistics for a phase."""
+    player: str
+    phase: str
+    venue: str
+    runs: int
+    balls: int
+    avg: float
+    sr: float
+    hs: int
+    innings: int
+
+
+class BowlerStats(BaseModel):
+    """Individual bowler statistics for a phase."""
+    player: str
+    phase: str
+    venue: str
+    wickets: int
+    runs: int
+    economy: float
+    avg: float
+    sr: float
+    dot_pct: float
+    matches: int
+
+
+class PhaseWiseStatsResponse(BaseModel):
+    """Complete phase-wise stats for a venue with top 5 batters and bowlers."""
+    venue: str
+    powerplay_batters: list[BatterStats]
+    middle_batters: list[BatterStats]
+    death_batters: list[BatterStats]
+    powerplay_bowlers: list[BowlerStats]
+    middle_bowlers: list[BowlerStats]
+    death_bowlers: list[BowlerStats]
+    timestamp: datetime
+
+
+# =================================================================
+# NEW PHASE-WISE STATS ENDPOINT
+# =================================================================
+
+@app.get("/phase-wise-stats", response_model=PhaseWiseStatsResponse)
+async def phase_wise_stats_endpoint(venue: str):
+    """
+    GET /phase-wise-stats?venue=<venue_name>
+    
+    Returns top 5 batters and bowlers for each phase (Powerplay, Middle, Death).
+    
+    Query params:
+      - venue (required): e.g., 'Chinnaswamy', 'Mumbai', 'Delhi', etc.
+    
+    Response: Structured phase-wise statistics with top performers.
+    """
+    try:
+        logger.info(f"Phase-wise stats request for venue: {venue}")
+        
+        # Resolve venue name
+        resolved = resolve_venue(venue, ALL_VENUES)
+        if not resolved:
+            logger.warning(f"Could not resolve venue: '{venue}'")
+            raise HTTPException(
+                status_code=400,
+                detail=f"Venue '{venue}' not found. Try one of: {', '.join(ALL_VENUES[:5])}..."
+            )
+        
+        # Retrieve top 5 batters and bowlers for each phase
+        batter_results = retrieve_phase_wise(
+            venue_input=venue,
+            query="top batters phase wise",
+            top_n=5,
+            doc_type="batter_phase",
+        )
+        
+        bowler_results = retrieve_phase_wise(
+            venue_input=venue,
+            query="top bowlers phase wise",
+            top_n=5,
+            doc_type="bowler_phase",
+        )
+        
+        # Build response with converted types
+        response = PhaseWiseStatsResponse(
+            venue=resolved,
+            powerplay_batters=[BatterStats(**b) for b in batter_results.get("Powerplay", [])],
+            middle_batters=[BatterStats(**b) for b in batter_results.get("Middle", [])],
+            death_batters=[BatterStats(**b) for b in batter_results.get("Death", [])],
+            powerplay_bowlers=[BowlerStats(**b) for b in bowler_results.get("Powerplay", [])],
+            middle_bowlers=[BowlerStats(**b) for b in bowler_results.get("Middle", [])],
+            death_bowlers=[BowlerStats(**b) for b in bowler_results.get("Death", [])],
+            timestamp=datetime.utcnow(),
+        )
+        
+        logger.info(f"Phase-wise stats retrieved for {resolved}")
+        return response
+        
+    except ValueError as e:
+        logger.warning(f"Validation error: {e}")
+        raise HTTPException(status_code=400, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Unexpected error in phase-wise stats: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Error retrieving stats: {str(e)}")
 
 
 # =================================================================

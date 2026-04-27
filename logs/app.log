@@ -12,3 +12,30 @@
 2026-04-27 09:40:50 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
 2026-04-27 09:41:05 - ipl_rag.main - INFO - Analyze request: venue=Delhi, matchup=None
 2026-04-27 09:41:17 - ipl_rag.main - INFO - Analysis complete for Arun Jaitley Stadium, Delhi
+2026-04-27 09:48:32 - ipl_rag.main - INFO - Analyze request: venue=Delhi, matchup=DC vs RCB
+2026-04-27 09:48:40 - ipl_rag.main - INFO - Analysis complete for Arun Jaitley Stadium, Delhi
+2026-04-27 09:48:55 - ipl_rag.main - INFO - Analyze request: venue=Delhi, matchup=None
+2026-04-27 09:49:32 - ipl_rag.main - INFO - Analysis complete for Arun Jaitley Stadium, Delhi
+2026-04-27 09:50:06 - ipl_rag.main - INFO - Analyze request: venue=Delhi, matchup=DC vs RCB
+2026-04-27 09:50:14 - ipl_rag.main - INFO - Analysis complete for Arun Jaitley Stadium, Delhi
+2026-04-27 18:44:14 - ipl_rag.main - INFO - Analyze request: venue=Arun Jaitley Stadium, Delhi, matchup=None
+2026-04-27 18:44:23 - ipl_rag.main - INFO - Analysis complete for Arun Jaitley Stadium, Delhi
+2026-04-27 18:56:16 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 18:56:17 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 18:56:32 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 18:56:33 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 18:57:06 - ipl_rag.main - INFO - Phase-wise stats request for venue: delhi
+2026-04-27 18:57:07 - ipl_rag.main - INFO - Phase-wise stats retrieved for Arun Jaitley Stadium, Delhi
+2026-04-27 18:58:43 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 18:58:43 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 18:58:44 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 18:58:51 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 18:58:51 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 18:58:52 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 18:58:54 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 18:58:54 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 18:58:55 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 18:59:04 - ipl_rag.main - INFO - Phase-wise stats request for venue: delhi
+2026-04-27 18:59:05 - ipl_rag.main - INFO - Phase-wise stats retrieved for Arun Jaitley Stadium, Delhi
+2026-04-27 18:59:18 - ipl_rag.main - INFO - Phase-wise stats request for venue: delhi
+2026-04-27 18:59:18 - ipl_rag.main - INFO - Phase-wise stats retrieved for Arun Jaitley Stadium, Delhi
