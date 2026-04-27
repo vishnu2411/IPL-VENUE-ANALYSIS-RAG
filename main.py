@@ -41,6 +41,16 @@ except Exception as e:
     logger.error(f"Failed to import pipeline: {e}")
     sys.exit(1)
 
+# Import stats service
+try:
+    from stats_service import (
+        calculate_stats_by_venue,
+    )
+    logger.info("[OK] Stats service imported successfully")
+except Exception as e:
+    logger.error(f"Failed to import stats service: {e}")
+    sys.exit(1)
+
 # Set Groq API key
 os.environ["GROQ_API_KEY"] = GROQ_API_KEY
 
@@ -513,6 +523,236 @@ async def phase_wise_stats_endpoint(venue: str):
     except Exception as e:
         logger.error(f"Unexpected error in phase-wise stats: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Error retrieving stats: {str(e)}")
+
+
+# =================================================================
+# RESPONSE MODELS FOR MATCH STATISTICS
+# =================================================================
+
+class MatchScoreResponse(BaseModel):
+    """Match score statistics response."""
+    avg_first_innings_score: float
+    avg_second_innings_score: float
+    highest_first_innings: int
+    lowest_first_innings: int
+    highest_second_innings: int
+    lowest_second_innings: int
+    total_matches: int
+    avg_score_differential: float
+
+
+class PhaseScoresResponse(BaseModel):
+    """Phase-wise score response."""
+    phase: str
+    avg_score: float
+    highest_score: int
+    lowest_score: int
+    avg_runs_per_over: float
+
+
+class MatchStatsWithInsightsResponse(BaseModel):
+    """Complete match stats with LLM-generated insights."""
+    data_source: str
+    match_stats: MatchScoreResponse
+    phase_stats: list[PhaseScoresResponse]
+    llm_insights: str
+    timestamp: datetime
+
+
+# =================================================================
+# LLM PROMPT FOR STATS INSIGHTS
+# =================================================================
+
+STATS_INSIGHTS_PROMPT = PromptTemplate(
+    input_variables=["match_stats", "phase_stats"],
+    template="""
+You are an IPL cricket analyst. Given the aggregate statistics below, generate a 
+comprehensive narrative analysis focusing on scoring patterns, phase strategies, 
+and key insights for fantasy cricket and match prediction.
+
+CRITICAL RULES:
+1. Use PAST TENSE — this is historical data analysis
+2. Be analytical and data-driven
+3. Mention specific numbers and percentages
+4. Highlight scoring trends across phases
+5. Provide actionable insights for teams and fantasy players
+
+====================
+STATISTICS DATA
+====================
+
+Match Statistics (All Matches):
+{match_stats}
+
+Phase-wise Scoring (All Matches):
+{phase_stats}
+
+====================
+ANALYSIS REQUIREMENTS
+====================
+
+Structure your response as follows:
+
+### [C1] Overall Scoring Landscape
+- Describe the average first and second innings scores
+- Comment on the score differential pattern
+- Identify the range (highest vs lowest)
+- Deduce what this reveals about match competitiveness
+
+### [C2] Phase-wise Scoring Breakdown
+- Analyze each phase separately (Powerplay, Middle, Death)
+- Compare runs per over across phases
+- Highlight which phase is most aggressive
+- Explain the strategic implications
+
+### [C3] Key Insights for Fantasy Cricket
+- Based on phase performance, which phase should fantasy players focus on?
+- What score range indicates a strong first innings?
+- How do chases typically progress?
+
+### [C4] Strategic Patterns
+- Identify any anomalies or surprising patterns
+- Suggest what teams should prioritize (batting first vs second?)
+- Comment on the predictability of match outcomes based on phase scores
+
+Be vivid, analytical, and use cricket terminology precisely.
+"""
+)
+
+
+def _generate_stats_insights(match_stats: dict, phase_stats: list) -> str:
+    """Generate LLM insights from stats data."""
+    logger.info("Generating LLM insights for stats...")
+    
+    # Format stats for the prompt
+    match_stats_text = "\n".join([
+        f"  - Average 1st Innings: {match_stats['avg_first_innings_score']} runs",
+        f"  - Average 2nd Innings: {match_stats['avg_second_innings_score']} runs",
+        f"  - Highest 1st Innings: {match_stats['highest_first_innings']} runs",
+        f"  - Lowest 1st Innings: {match_stats['lowest_first_innings']} runs",
+        f"  - Highest 2nd Innings: {match_stats['highest_second_innings']} runs",
+        f"  - Lowest 2nd Innings: {match_stats['lowest_second_innings']} runs",
+        f"  - Score Differential (avg): {match_stats['avg_score_differential']} runs",
+        f"  - Total Matches Analyzed: {match_stats['total_matches']}",
+    ])
+    
+    phase_stats_text = "\n".join([
+        f"  {ps['phase']}:\n"
+        f"    - Average Score: {ps['avg_score']} runs\n"
+        f"    - Highest Score: {ps['highest_score']} runs\n"
+        f"    - Lowest Score: {ps['lowest_score']} runs\n"
+        f"    - Runs per Over: {ps['avg_runs_per_over']}"
+        for ps in phase_stats
+    ])
+    
+    prompt_text = STATS_INSIGHTS_PROMPT.format(
+        match_stats=match_stats_text,
+        phase_stats=phase_stats_text,
+    )
+    
+    try:
+        response = llm.invoke([HumanMessage(content=prompt_text)])
+        return response.content
+    except Exception as e:
+        logger.error(f"Error generating insights: {e}")
+        return "Unable to generate insights at this time."
+
+
+# =================================================================
+# MATCH STATISTICS ENDPOINTS
+# =================================================================
+
+@app.get("/match-stats", response_model=MatchStatsWithInsightsResponse)
+async def match_stats_endpoint():
+    """
+    GET /match-stats
+    
+    Returns comprehensive IPL match statistics including average scores,
+    phase-wise breakdown, and LLM-generated insights.
+    
+    No query parameters required.
+    """
+    try:
+        logger.info("Match stats request received")
+        
+        # Get all statistics
+        stats = get_all_stats()
+        
+        # Convert to response models
+        match_stats = MatchScoreResponse(**stats["match_stats"])
+        phase_stats = [PhaseScoresResponse(**ps) for ps in stats["phase_stats"]]
+        
+        # Generate insights
+        insights = _generate_stats_insights(stats["match_stats"], stats["phase_stats"])
+        
+        response = MatchStatsWithInsightsResponse(
+            data_source=stats["data_source"],
+            match_stats=match_stats,
+            phase_stats=phase_stats,
+            llm_insights=insights,
+            timestamp=datetime.utcnow(),
+        )
+        
+        logger.info("Match stats retrieved successfully")
+        return response
+        
+    except Exception as e:
+        logger.error(f"Error in match stats endpoint: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Error retrieving stats: {str(e)}")
+
+
+class VenueStatsResponse(BaseModel):
+    """Venue-specific statistics response."""
+    venue: str
+    match_count: int
+    match_stats: MatchScoreResponse
+    phase_stats: list[PhaseScoresResponse]
+    llm_insights: str
+    timestamp: datetime
+
+
+@app.get("/venue-stats", response_model=VenueStatsResponse)
+async def venue_stats_endpoint(venue: str):
+    """
+    GET /venue-stats?venue=<venue_name>
+    
+    Returns statistics for a specific venue including average scores
+    and phase-wise breakdown with LLM insights.
+    
+    Query params:
+      - venue (required): e.g., 'Chinnaswamy', 'Wankhede', 'Delhi'
+    """
+    try:
+        logger.info(f"Venue stats request for: {venue}")
+        
+        # Get venue-specific stats
+        stats = calculate_stats_by_venue(venue)
+        
+        # Convert to response models
+        match_stats = MatchScoreResponse(**stats["match_stats"])
+        phase_stats = [PhaseScoresResponse(**ps) for ps in stats["phase_stats"]]
+        
+        # Generate insights
+        insights = _generate_stats_insights(stats["match_stats"], stats["phase_stats"])
+        
+        response = VenueStatsResponse(
+            venue=stats["venue"],
+            match_count=stats["match_count"],
+            match_stats=match_stats,
+            phase_stats=phase_stats,
+            llm_insights=insights,
+            timestamp=datetime.utcnow(),
+        )
+        
+        logger.info(f"Venue stats retrieved for {venue}")
+        return response
+        
+    except ValueError as e:
+        logger.warning(f"Validation error: {e}")
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        logger.error(f"Error in venue stats endpoint: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Error retrieving venue stats: {str(e)}")
 
 
 # =================================================================

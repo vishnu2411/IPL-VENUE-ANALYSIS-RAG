@@ -39,3 +39,164 @@
 2026-04-27 18:59:05 - ipl_rag.main - INFO - Phase-wise stats retrieved for Arun Jaitley Stadium, Delhi
 2026-04-27 18:59:18 - ipl_rag.main - INFO - Phase-wise stats request for venue: delhi
 2026-04-27 18:59:18 - ipl_rag.main - INFO - Phase-wise stats retrieved for Arun Jaitley Stadium, Delhi
+2026-04-27 19:03:00 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:03:00 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:03:00 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:03:01 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:03:01 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:03:14 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:03:14 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:03:14 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:03:14 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:03:14 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:03:15 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:03:15 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:03:37 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:03:37 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:03:37 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:03:38 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:03:48 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:03:48 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:03:48 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:03:49 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:04:25 - ipl_rag.main - INFO - Match stats request received
+2026-04-27 19:04:25 - ipl_rag.main - INFO - Generating LLM insights for stats...
+2026-04-27 19:04:26 - ipl_rag.main - INFO - Match stats retrieved successfully
+2026-04-27 19:04:39 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:04:39 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:04:39 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:04:39 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:04:39 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:04:39 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:04:40 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:04:40 - ipl_rag.main - INFO - Venue stats request for: chinnaswamy
+2026-04-27 19:04:40 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:04:40 - ipl_rag.main - INFO - Generating LLM insights for stats...
+2026-04-27 19:04:42 - ipl_rag.main - INFO - Venue stats retrieved for chinnaswamy
+2026-04-27 19:04:52 - ipl_rag.main - INFO - Team stats request for: mumbai
+2026-04-27 19:04:53 - ipl_rag.main - INFO - Team stats retrieved for mumbai
+2026-04-27 19:07:14 - ipl_rag.main - INFO - Venue stats request for: chinnaswamy
+2026-04-27 19:07:14 - ipl_rag.main - INFO - Generating LLM insights for stats...
+2026-04-27 19:07:15 - ipl_rag.main - INFO - Venue stats retrieved for chinnaswamy
+2026-04-27 19:10:33 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:10:33 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:10:33 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:10:33 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:10:33 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:10:33 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:10:34 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:10:34 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:12:38 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:12:38 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:12:38 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:12:38 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:12:38 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:12:38 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:12:39 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:12:39 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:13:10 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:13:10 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:13:10 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:13:11 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:13:11 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:13:11 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:13:12 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:13:12 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:13:35 - ipl_rag.main - INFO - Venue stats request for: chinnaswamy
+2026-04-27 19:13:35 - ipl_rag.main - INFO - Generating LLM insights for stats...
+2026-04-27 19:13:37 - ipl_rag.main - INFO - Venue stats retrieved for chinnaswamy
+2026-04-27 19:15:03 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:15:03 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:15:03 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:15:03 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:15:03 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:15:03 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:15:04 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:15:04 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:15:17 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:15:17 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:15:17 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:15:17 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:15:17 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:15:17 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:15:18 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:15:18 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:18:38 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:18:38 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:18:38 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:18:39 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:19:31 - ipl_rag.main - INFO - Venue stats request for: chinnaswamy
+2026-04-27 19:19:31 - ipl_rag.main - INFO - Generating LLM insights for stats...
+2026-04-27 19:19:32 - ipl_rag.main - WARNING - Validation error: 1 validation error for VenueStatsResponse
+llm_insights
+  Field required [type=missing, input_value={'venue': 'chinnaswamy', ...27, 13, 49, 32, 848724)}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+2026-04-27 19:19:57 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:19:57 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:19:57 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:19:57 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:19:57 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:19:57 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:19:58 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:19:58 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:20:14 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:20:14 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:20:14 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:20:14 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:20:14 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:20:14 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:20:15 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:20:15 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:20:26 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:20:26 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:20:26 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:20:26 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:20:26 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:20:26 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:20:27 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:20:27 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:20:38 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:20:38 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:20:38 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:20:38 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:20:38 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:20:38 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:20:38 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:20:38 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:20:38 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:20:39 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:20:39 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:20:39 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:21:01 - ipl_rag.main - INFO - Venue stats request for: chinnaswamy
+2026-04-27 19:21:01 - ipl_rag.main - INFO - Generating LLM insights for stats...
+2026-04-27 19:21:03 - ipl_rag.main - WARNING - Validation error: 1 validation error for VenueStatsResponse
+llm_insights
+  Field required [type=missing, input_value={'venue': 'chinnaswamy', ... 27, 13, 51, 3, 711705)}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+2026-04-27 19:21:25 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:21:25 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:21:25 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:21:25 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:21:25 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:21:25 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:21:25 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:21:25 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:21:25 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:21:26 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:21:26 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:21:26 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:22:02 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:22:02 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:22:02 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:22:02 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:22:02 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:22:02 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:22:02 - ipl_rag.main - INFO - [OK] Pipeline modules imported successfully
+2026-04-27 19:22:02 - ipl_rag.main - INFO - [OK] Stats service imported successfully
+2026-04-27 19:22:02 - ipl_rag.main - INFO - Initializing LLM: llama-3.1-8b-instant
+2026-04-27 19:22:03 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:22:03 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:22:03 - ipl_rag.main - INFO - Venue stats request for: chinnaswamy
+2026-04-27 19:22:03 - ipl_rag.main - INFO - FastAPI app initialized (debug=True)
+2026-04-27 19:22:03 - ipl_rag.main - INFO - Generating LLM insights for stats...
+2026-04-27 19:22:05 - ipl_rag.main - INFO - Venue stats retrieved for chinnaswamy
