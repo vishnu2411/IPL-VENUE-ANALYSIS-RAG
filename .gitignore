@@ -1,0 +1,21 @@
+# ChromaDB — rebuild locally with: python ipl_rag_steps_1_to_4.py
+ipl_chroma_db/
+
+# HuggingFace model cache — re-downloads automatically
+.cache/
+~/.cache/huggingface/
+
+# Secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Data files (store in cloud storage, not git)
+data/*.csv
+data/*.xlsx
